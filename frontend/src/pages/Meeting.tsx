@@ -4,13 +4,12 @@ import {
   BsMicFill, BsMicMuteFill,
   BsCameraVideoFill, BsCameraVideoOffFill,
   BsDisplayFill, BsChatDotsFill,
-  BsClipboard, BsCheckLg,
 } from 'react-icons/bs';
-import { FaUser, FaHome, FaCalendar, FaBell, FaVideo } from "react-icons/fa";
+import { FaUser, FaHome, FaCalendar, FaVideo } from "react-icons/fa";
 import { MdCallEnd } from 'react-icons/md';
 import { FaGear } from 'react-icons/fa6';
 
-const MEETING_ID = 'ABC-1234-XYZ';
+// const MEETING_ID = 'ABC-1234-XYZ';
 
 export default function Meeting() {
   const navigate = useNavigate();
@@ -23,7 +22,7 @@ export default function Meeting() {
   const [camera, setCamera] = useState(true);
   const [screen, setScreen] = useState(false);
   const [chat, setChat] = useState(false);
-  const [copied, setCopied] = useState(false);
+  // const [copied, setCopied] = useState(false);
 
   // 2. Ask the browser for Camera + Microphone
   useEffect(() => {
@@ -47,11 +46,11 @@ export default function Meeting() {
     startCamera();
   }, []);
 
-  const copyId = () => {
-    navigator.clipboard.writeText(MEETING_ID);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  // const copyId = () => {
+  //   navigator.clipboard.writeText(MEETING_ID);
+  //   setCopied(true);
+  //   setTimeout(() => setCopied(false), 2000);
+  // };
 
   const toggleMic = () => {
     const stream = streamRef.current;
