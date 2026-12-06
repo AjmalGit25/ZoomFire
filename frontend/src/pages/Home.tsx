@@ -17,40 +17,45 @@ export default function Home() {
   const handleCreate = () => navigate('/meeting');
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-linear-to-br from-neutral-950 via-neutral-900 to-neutral-950 text-white overflow-hidden relative">
 
       {/* ============================ Navbar ============================ */}
       <Navbar />
 
-      {/* ==================== Hero Section ==================== */}
-      <div className='relative bg-linear-to-br from-slate-950 via-blue-950 to-slate-900 overflow-hidden min-h-screen lg:min-h-screen flex items-center'>
-        <div className='absolute inset-0 overflow-hidden px-4 md:px-6 pointer-events-none z-0'>
-          <div
-            className='absolute -top-40 -left-40 w-96 h-96 bg-linear-to-br from-blue-500 to-cyan-500 rounded-full blur-3xl animate-pulse'
-            style={{ transform: "translate(-1.48942px, 6.10778px) translateY(0px)", transition: "transform 0.3s ease-out", animationDelay: "0s" }}
-          ></div>
-          <div
-            className='absolute top-1/2 -right-40 w-96 h-96 bg-linear-to-bl from-purple-500/30 to-pink-500/20 rounded-full blur-3xl animate-pulse'
-            style={{ transform: "translate(0.893649px, -3.66467px) translateY(0px)", transition: "transform 0.3s ease-out", animationDelay: "1s" }}
-          ></div>
-          <div
-            className='absolute bottom-0 left-1/2 w-96 h-96 bg-linear-to-t from-teal-500/20 to-blue-500/20 rounded-full blur-3xl animate-pulse'
-            style={{ animationDelay: "2s" }}
-          ></div>
-          <div className='absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-size-[64px_64px]'></div>
-        </div>
+      {/* ======================== Background Graph Pattern ======================== */}
+      <div className='absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[50px_50px]'>
+      </div>
 
-        <div className='relative z-10 grid lg:grid-cols-2 gap-8 w-full h-full container mx-auto pt-20 sm:pt-32'>
+      {/* <div className='absolute inset-0 overflow-hidden px-4 md:px-6 pointer-events-none z-10'>
+        <div
+          className='absolute -top-40 -left-40 w-96 h-96 bg-linear-to-br from-blue-500 to-cyan-500 rounded-full blur-3xl animate-pulse'
+          style={{ transform: "translate(-1.48942px, 6.10778px) translateY(0px)", transition: "transform 0.3s ease-out", animationDelay: "0s" }}
+        ></div>
+        <div
+          className='absolute top-1/2 -right-40 w-96 h-96 bg-linear-to-bl from-purple-500/30 to-pink-500/20 rounded-full blur-3xl animate-pulse'
+          style={{ transform: "translate(0.893649px, -3.66467px) translateY(0px)", transition: "transform 0.3s ease-out", animationDelay: "1s" }}
+        ></div>
+        <div
+          className='absolute bottom-0 left-1/2 w-96 h-96 bg-linear-to-t from-teal-500/20 to-blue-500/20 rounded-full blur-3xl animate-pulse'
+          style={{ animationDelay: "2s" }}
+        ></div>
+        <div className='absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[50px_50px]'></div>
+      </div> */}
+
+      {/* ==================== Hero Section ==================== */}
+      <div className='relative flex items-center overflow-hidden px-4'>
+
+        <div className='relative z-10 flex flex-col md:flex-row gap-8 w-full h-full container mx-auto pt-20 sm:pt-32'>
           {/* Left */}
-          <div className='w-full h-full space-y-4 md:space-y-8'>
-            <div className='inline-flex items-center gap-2 border border-cyan-500/50 bg-cyan-500/20 rounded-full w-fit px-4 py-1.5'>
-              <span className='h-2 w-2 bg-cyan-500 rounded-full'></span>
-              <span className='text-white/80 font-medium'>Next-Gen Real-time Communication</span>
+          <div className='w-full h-full space-y-6 md:space-y-8'>
+            <div className='inline-flex items-center gap-2 border border-gray-600/50 bg-gray-500/20 rounded-full w-fit px-4 py-1.5 text-sm'>
+              <span className='h-2 w-2 bg-white rounded-full'></span>
+              <span className='text-white/60 font-mono'>Next-Gen Real-time Communication</span>
             </div>
             <h1 className='text-5xl sm:text-6xl font-extrabold text-white leading-tight max-w-2xl tracking-tight'>
               <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-400 to-amber-300">Zevia</span> for Everyone
             </h1>
-            <p className='text-white/80 text-lg max-w-md leading-relaxed'>
+            <p className='text-white/80 text-lg max-w-md font-light'>
               Experience seamless video conferencing with crystal clear audio, screen sharing, real-time chat and HD video —
               <span className='text-violet-400'> all in one place</span> — <span className='text-cyan-400'>all for free</span>.
             </p>
@@ -59,24 +64,27 @@ export default function Home() {
             <div className="flex gap-4">
               <button
                 onClick={handleCreate}
-                className="flex items-center gap-2 bg-linear-to-l from-indigo-500 via-blue-600 to-sky-700 hover:bg-orange-400 text-white font-medium px-6 py-4 rounded-2xl cursor-pointer hover:scale-105 transition-transform duration-300"
+                className="relative flex items-center justify-center gap-2 overflow-hidden border border-gray-600/50 text-white px-5 py-2 rounded-lg cursor-pointer hover:border-gray-500 transition-colors duration-300 group"
               >
-                <span>Start a New Meeting</span>
-                <FaArrowRight />
+                <span className='absolute inset-0 w-full h-full bg-slate-900'></span>
+                <span className='absolute top-8 w-56 h-56 rounded-full bg-radial from-slate-800 via-slate-500/50 group-hover:-top-20 transition-all duration-500'></span>
+                <span className="relative">Start a New Meeting</span>
+                <FaArrowRight className="relative" size={10}/>
               </button>
+
               <button
                 onClick={() => setCardOpen(true)}
-                className="flex items-center gap-2 border-2 border-white/10 text-white font-medium px-6 py-4 rounded-2xl cursor-pointer hover:border-cyan-500 transition-colors duration-300 group"
+                className="relative flex items-center justify-center gap-2 overflow-hidden border border-gray-600/50 text-white px-5 py-2 rounded-lg cursor-pointer hover:border-gray-500 transition-colors duration-300 group"
               >
-                <BiSolidVideoPlus className='group-hover:text-cyan-400 transition-colors duration-300' />
-                <span className='group-hover:text-cyan-400 transition-colors duration-300'>Join a Meeting</span>
+                <BiSolidVideoPlus />
+                <span className=''>Join a Meeting</span>
               </button>
             </div>
           </div>
 
           {/* Right */}
-          <div className='w-full h-full'>
-            <img src='./hero-part.png' className='w-full h-auto object-contain object-bottom max-h-full lg:max-h-[90vh] xl:max-h-[95vh] 2xl:max-h-[100vh]' />
+          <div className='flex items-center justify-center w-auto h-full'>
+            <img src='./hero-part.png' className='w-auto h-96 object-contain' />
           </div>
         </div>
       </div>
@@ -121,8 +129,8 @@ export default function Home() {
       }
 
       {/* Footer */}
-      < footer className="text-center py-5 text-orange-300/40 text-xs" >
-        & copy; {new Date().getFullYear()} ZoomFire.Built with ❤️ and 🔥
+      < footer className="absolute bottom-0 w-full text-center py-5 text-white/40 text-xs" >
+        &copy; {new Date().getFullYear()} ZoomFire. Built by <b>Ajmal Hussain</b> with ❤️ and 🔥
       </footer >
     </div >
   );

@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
   BsMicFill, BsMicMuteFill,
   BsCameraVideoFill, BsCameraVideoOffFill,
   BsDisplayFill, BsChatDotsFill,
   BsClipboard, BsCheckLg,
 } from 'react-icons/bs';
+import { FaUser, FaHome, FaCalendar, FaBell, FaVideo } from "react-icons/fa";
 import { MdCallEnd } from 'react-icons/md';
-import Navbar from '../components/Navbar.tsx';
+import { FaGear } from 'react-icons/fa6';
 
 const MEETING_ID = 'ABC-1234-XYZ';
 
@@ -92,25 +93,63 @@ export default function Meeting() {
     navigate("/");
   };
 
-  return (
-    <div className="flex flex-col h-screen bg-linear-to-br from-orange-950 via-orange-900 to-amber-900 text-white pt-20">
+  const navLinks = [
+    { name: 'Dashboard', path: '/dashboard', icon: FaUser },
+    { name: 'Meeting', path: '/meeting', icon: FaVideo },
+    { name: 'Calendar', path: '/calendar', icon: FaCalendar },
+    { name: 'Settings', path: '/settings', icon: FaGear },
+    { name: 'Home', path: '/', icon: FaHome },
+  ]
 
-      {/* ============================ Navbar ============================ */}
-      <Navbar />
+  return (
+    <div className="min-h-screen grid grid-cols-[10%_60%_30%] bg-linear-to-br from-neutral-950 via-neutral-900 to-neutral-950 text-white overflow-hidden">
+
+      {/* ============================ Vertical Navbar ============================ */}
+      <section className='flex flex-col items-center justify-evenly p-2 sm:p-4 bg-linear-to-t from-gray-900 to-gray-950 bg-white/40 border-r border-white/50'>
+        {/* Logo */}
+        <div className="flex-1 flex items-center justify-center w-full">
+          <img src="/favicon.png" alt="Logo" className="w-8 h-8" />
+        </div>
+
+        {/* Navbar */}
+        <nav className="flex-3 flex flex-col items-center justify-center gap-8 w-full">
+          {navLinks.map((navLink) => {
+            const Icon = navLink.icon;
+            return (
+              <NavLink
+                key={navLink.name}
+                to={navLink.path}
+                className={({ isActive }) => `flex flex-col items-center justify-center w-full
+                ${isActive ? 'border-r-4' : ''} 
+                `}
+              >
+                <Icon size={20} />
+              </NavLink>
+            );
+          })}
+        </nav>
+
+        {/* Account */}
+        <div className='flex-1 flex items-center justify-center w-full'>
+          <div className='shrink-0 rounded-full h-auto w-10 sm:w-12 border overflow-hidden'>
+            <img src="https://assets.leetcode.com/users/AjmalAlgo/avatar_1796394378.png" alt="" />
+          </div>
+        </div>
+      </section>
 
       {/* Meeting ID pill */}
-      <button
+      {/* <button
         onClick={copyId}
         className="flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-1.5 rounded-full text-sm text-orange-200 transition-colors cursor-pointer"
       >
         {copied ? <BsCheckLg className="text-green-400" /> : <BsClipboard className="text-orange-400" />}
         <span className="font-mono tracking-widest">{MEETING_ID}</span>
         <span className="text-orange-300/50 text-xs">{copied ? 'Copied!' : 'Copy'}</span>
-      </button>
+      </button> */}
 
-      {/* Video area */}
-      <main className="flex-1 flex items-center justify-center p-6">
-        <div className="relative w-full max-w-3xl aspect-video rounded-2xl overflow-hidden border-2 border-orange-500/30 shadow-2xl shadow-black/40 bg-black/40">
+      {/* =================== Video area ====================== */}
+      <main className="flex items-center justify-center p-3">
+        <div className="relative h-full rounded-lg overflow-hidden shadow-lg shadow-black/40">
 
           <video
             ref={videoRef}
@@ -122,19 +161,19 @@ export default function Meeting() {
 
           {/* Camera off overlay */}
           {!camera && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-orange-950/80 gap-3">
-              <div className="w-16 h-16 rounded-full bg-orange-500/20 border border-orange-500/40 flex items-center justify-center">
-                <BsCameraVideoOffFill size={28} className="text-orange-400" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+              <div className="w-16 h-16 rounded-full bg-red-400/10 border border-red-500/30 flex items-center justify-center">
+                <BsCameraVideoOffFill size={28} className="text-red-400" />
               </div>
-              <span className="text-orange-300 text-sm">Camera is off</span>
+              <span className="text-red-300 text-sm font-medium">Camera is off</span>
             </div>
           )}
 
           {/* Name tag */}
-          <div className="absolute bottom-3 left-4 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full text-xs text-orange-200">
+          {/* <div className="absolute bottom-3 left-4 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full text-xs text-orange-200">
             <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
             You
-          </div>
+          </div> */}
 
           {/* Mic indicator */}
           {!mic && (
@@ -142,69 +181,67 @@ export default function Meeting() {
               <BsMicMuteFill size={12} />
             </div>
           )}
+
+          {/* Bottom controls */}
+          <div className="absolute bottom-5 left-0 right-0 flex items-center justify-center gap-5">
+            <CtrlBtn
+              icon={mic ? <BsMicFill size={15} /> : <BsMicMuteFill size={15} />}
+              active={mic}
+              onClick={toggleMic}
+            />
+            <CtrlBtn
+              icon={camera ? <BsCameraVideoFill size={15} /> : <BsCameraVideoOffFill size={15} />}
+              active={camera}
+              onClick={toggleCamera}
+            />
+
+            <button
+              onClick={() => handleLeave()}
+              className="flex items-center justify-center bg-red-500 hover:bg-red-600 text-white p-5 rounded-full transition-colors cursor-pointer"
+            >
+              <MdCallEnd size={22} />
+            </button>
+
+            <CtrlBtn
+              icon={<BsDisplayFill size={15} />}
+              active={screen}
+              onClick={() => setScreen((p) => !p)}
+            />
+            <CtrlBtn
+              icon={<BsChatDotsFill size={15} />}
+              active={chat}
+              onClick={() => setChat((p) => !p)}
+            />
+          </div>
         </div>
       </main>
 
-      {/* Bottom controls */}
-      <footer className="flex items-center justify-center gap-3 px-6 py-4 bg-black/20 border-t border-white/10 backdrop-blur-sm">
 
-        <CtrlBtn
-          icon={mic ? <BsMicFill size={20} /> : <BsMicMuteFill size={20} />}
-          label={mic ? 'Mute' : 'Unmute'}
-          active={mic}
-          onClick={toggleMic}
-        />
-        <CtrlBtn
-          icon={camera ? <BsCameraVideoFill size={20} /> : <BsCameraVideoOffFill size={20} />}
-          label={camera ? 'Stop Video' : 'Start Video'}
-          active={camera}
-          onClick={toggleCamera}
-        />
-        <CtrlBtn
-          icon={<BsDisplayFill size={20} />}
-          label="Share Screen"
-          active={screen}
-          onClick={() => setScreen((p) => !p)}
-        />
-        <CtrlBtn
-          icon={<BsChatDotsFill size={20} />}
-          label="Chat"
-          active={chat}
-          onClick={() => setChat((p) => !p)}
-        />
+      {/* ======================= Chat Panel ============================= */}
+      <section className='flex flex-col bg-white/10'>
 
-        {/* End call — separate prominent button */}
-        <button
-          onClick={() => handleLeave()}
-          className="flex flex-col items-center gap-1 bg-red-500 hover:bg-red-400 text-white px-5 py-3 rounded-2xl transition-colors cursor-pointer ml-4"
-        >
-          <MdCallEnd size={22} />
-          <span className="text-[10px] font-medium">End</span>
-        </button>
-      </footer>
+      </section>
     </div>
   );
 }
 
 function CtrlBtn({
-  icon, label, active, onClick,
+  icon, active, onClick,
 }: {
   icon: React.ReactNode;
-  label: string;
   active: boolean;
   onClick: () => void;
 }) {
   return (
     <button
       onClick={onClick}
-      className={`flex flex-col items-center gap-1 px-5 py-3 rounded-2xl transition-all cursor-pointer min-w-18
+      className={`flex items-center justify-center p-3 rounded-full transition-all cursor-pointer
         ${active
-          ? 'bg-white/10 hover:bg-white/20 text-white border border-white/10'
-          : 'bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30'
+          ? 'bg-sky-500/80 hover:bg-sky-500/60 border border-transparent hover:border-white text-white'
+          : 'bg-gray-900/80 hover:bg-gray-900/60 border border-transparent hover:border-white'
         }`}
     >
       {icon}
-      <span className="text-[10px] font-medium text-orange-200/70">{label}</span>
     </button>
   );
 }
