@@ -19,7 +19,7 @@ Browser ↔ Browser
 
 
 
-<!-- =============================================== -->
+==================================================================================================
 
 Normal REST routes
 
@@ -31,7 +31,7 @@ Normal REST routes
 
 Note: The audio/video does NOT travel through Express.
 
-<!-- =============================================== -->
+==================================================================================================
 
 What does WebRTC need?
 WebRTC needs a way for browsers to exchange connection information.
@@ -66,7 +66,7 @@ Alice Browser  ═══════════════  Bob Browser
 The signaling server doesn't normally carry the actual video stream.
 For a multi-participant application, you'll generally use Socket.IO or WebSocket for signaling.
 
-<!-- =============================================== -->
+==================================================================================================
 
 Project Structure
 
@@ -130,14 +130,14 @@ webrtc-clone/
     │
     └── ...
 
-<!-- =============================================== -->
+==================================================================================================
 
 
 React route = meeting room UI
 
 Socket.IO needs the HTTP server, rather than treating it as an ordinary Express route.
 
-<!-- =============================================== -->
+==================================================================================================
 
 Multi-participant changes the architecture:
 
@@ -175,12 +175,9 @@ This is fine for learning and for a small prototype, but eventually a Zoom-scale
 
 Don't start with SFU. Build the mesh version first so you understand WebRTC.
 
-<!-- =============================================== -->
+==================================================================================================
 
 Development order:
-
-I strongly recommend not trying to build Zoom all at once.
-
 
 Phase 1 — UI
 
@@ -290,7 +287,6 @@ ICE
 └── TURN
 
 For production, you'll need a TURN service/server for users behind restrictive NAT/firewalls.
-
 
 ==================================================================================================
 
