@@ -70,7 +70,7 @@ For a multi-participant application, you'll generally use Socket.IO or WebSocket
 
 Project Structure
 
-webrtc-clone/
+webrtc/
 │
 ├── backend/
 │   ├── src/
@@ -132,10 +132,22 @@ webrtc-clone/
 
 ==================================================================================================
 
-
 React route = meeting room UI
 
 Socket.IO needs the HTTP server, rather than treating it as an ordinary Express route.
+
+A WebRTC application will usually go through a common application flow. Accessing the media devices, opening peer connections, discovering peers, and start streaming. 
+
+WebRTC establishes the audio/video connection between participants, while Socket.IO helps participants discover and connect to each other.
+
+WebRTC APIs
+The WebRTC standard covers, on a high level, two different technologies: media capture devices and peer-to-peer connectivity.
+
+Media capture devices includes video cameras and microphones, but also screen capturing "devices". For cameras and microphones, we use navigator.mediaDevices.getUserMedia() to capture MediaStreams. For screen recording, we use navigator.mediaDevices.getDisplayMedia() instead.
+
+The peer-to-peer connectivity is handled by the RTCPeerConnection interface. This is the central point for establishing and controlling the connection between two peers in WebRTC.
+
+
 
 ==================================================================================================
 
