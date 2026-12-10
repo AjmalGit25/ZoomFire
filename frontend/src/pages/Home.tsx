@@ -48,9 +48,9 @@ export default function Home() {
         <div className='relative z-10 flex flex-col md:flex-row gap-8 w-full h-full container mx-auto pt-20 sm:pt-32'>
           {/* Left */}
           <div className='w-full h-full space-y-6 md:space-y-8'>
-            <div className='inline-flex items-center gap-2 border border-gray-600/50 bg-gray-500/20 rounded-full w-fit px-4 py-1.5 text-sm'>
+            <div className='inline-flex items-center gap-2 border border-gray-600/50 bg-gray-500/20 rounded-full w-fit px-4 py-1.5 text-xs sm:text-sm'>
               <span className='h-2 w-2 bg-white rounded-full'></span>
-              <span className='text-white/60 font-mono'>Next-Gen Real-time Communication</span>
+              <span className='font-mono text-transparent bg-clip-text bg-linear-to-r from-sky-500 to-sky-200'>Next-Gen Real-time Communication</span>
             </div>
             <h1 className='text-5xl sm:text-6xl font-extrabold text-white leading-tight max-w-2xl tracking-tight'>
               <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-400 to-amber-300">Zevia</span> for Everyone
@@ -64,27 +64,27 @@ export default function Home() {
             <div className="flex gap-4">
               <button
                 onClick={handleCreate}
-                className="relative flex items-center justify-center gap-2 overflow-hidden border border-gray-600/50 text-white px-5 py-2 rounded-lg cursor-pointer hover:border-gray-500 transition-colors duration-300 group"
+                className="relative flex items-center justify-center gap-2 overflow-hidden border border-gray-600/50 text-white px-3 sm:px-5 py-2 rounded-lg cursor-pointer hover:border-gray-500 transition-colors duration-300 group"
               >
                 <span className='absolute inset-0 w-full h-full bg-slate-900'></span>
                 <span className='absolute top-8 w-56 h-56 rounded-full bg-radial from-slate-800 via-slate-500/50 group-hover:-top-20 transition-all duration-500'></span>
-                <span className="relative">Start a New Meeting</span>
-                <FaArrowRight className="relative" size={10}/>
+                <span className="relative font-medium text-xs sm:text-base">Start a New Meeting</span>
+                <FaArrowRight className="relative" size={12} />
               </button>
 
               <button
                 onClick={() => setCardOpen(true)}
-                className="relative flex items-center justify-center gap-2 overflow-hidden border border-gray-600/50 text-white px-5 py-2 rounded-lg cursor-pointer hover:border-gray-500 transition-colors duration-300 group"
+                className="relative flex items-center justify-center gap-2 overflow-hidden border border-gray-600/50 text-white px-3 sm:px-5 py-2 rounded-lg cursor-pointer hover:border-gray-500 transition-colors duration-300 group"
               >
-                <BiSolidVideoPlus />
-                <span className=''>Join a Meeting</span>
+                <BiSolidVideoPlus size={15} />
+                <span className='font-medium text-xs sm:text-base'>Join a Meeting</span>
               </button>
             </div>
           </div>
 
           {/* Right */}
           <div className='flex items-center justify-center w-auto h-full'>
-            <img src='./hero-part.png' className='w-auto h-96 object-contain' />
+            <img src='./hero2.png' className='w-auto h-96 object-contain' />
           </div>
         </div>
       </div>
@@ -93,37 +93,43 @@ export default function Home() {
       {cardOpen &&
         <div
           onClick={() => setCardOpen(false)}
-          className='absolute inset-0 z-50 bg-black/50 backdrop-blur-sm min-h-screen flex items-center justify-center'
+          className='absolute inset-0 z-50 bg-black/50 backdrop-blur-sm min-h-screen flex items-center justify-center px-5'
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-white border-2 border-gray-800 rounded-2xl p-6 mt-2 shadow-2xl shadow-black/30">
-            <input
-              type="text"
-              placeholder="Your name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full bg-white/10 border border-gray-300 text-slate-900 font-medium placeholder-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-400/20 transition mb-3"
-            />
+            className="w-full max-w-sm bg-linear-to-br from-neutral-950 via-neutral-900 to-neutral-950 border-2 border-white/60 rounded-lg p-4 fade-up">
+            <h1 className='text-center text-2xl font-semibold mb-5'>Join Meeting</h1>
 
-            <div className="flex gap-2">
+            <div className='space-y-3'>
               <input
                 type="text"
-                placeholder="Enter meeting ID"
-                value={meetingId}
-                onChange={(e) => setMeetingId(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && handleJoin()}
-                className="flex-1 bg-white/20 border border-gray-300 text-slate-900 font-medium placeholder-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-400/20"
+                placeholder="Your name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full bg-gray-800 border border-gray-600/50 text-white tracking-wider font-medium placeholder-gray-300 rounded-lg px-3 sm:px-5 py-2 text-sm shadow-[inset_0px_0px_5px_rgba(0,0,0,0.5)] outline-none focus:border-gray-300 focus:ring-2 focus:ring-slate-700 transition"
               />
-            </div>
 
-            <button
-              onClick={handleJoin}
-              disabled={!meetingId.trim()}
-              className="w-full bg-indigo-800 border-t-2 border-t-indigo-400 hover:-translate-y-0.5 hover:bg-indiobgp hover:bg-indigo-900 hover:shadow-md hover:shadow-indigo-500/50 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold px-5 py-3 mt-4 rounded-xl cursor-pointer transition"
-            >
-              Join Meeting
-            </button>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Enter meeting ID"
+                  value={meetingId}
+                  onChange={(e) => setMeetingId(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleJoin()}
+                  className="flex-1 bg-gray-800 border border-gray-600/50 text-white tracking-wider font-medium placeholder-gray-300 rounded-lg px-3 sm:px-5 py-2 text-sm shadow-[inset_0px_0px_5px_rgba(0,0,0,0.5)] outline-none focus:border-gray-300 focus:ring-2 focus:ring-slate-700"
+                />
+              </div>
+
+              <button
+                onClick={handleJoin}
+                // disabled={!meetingId.trim()}
+                className="relative flex items-center justify-center gap-2 overflow-hidden w-full bg-slate-900 border border-gray-600/50 text-white px-3 sm:px-5 py-2 rounded-lg cursor-pointer hover:border-gray-500 transition-colors duration-300 group"
+              >
+                <span className='absolute inset-0 w-full h-full bg-slate-900'></span>
+                <span className='absolute top-8 w-[450px] h-[450px] rounded-full bg-radial from-slate-800 via-slate-500/50 group-hover:-top-20 transition-all duration-500'></span>
+                <span className='relative font-medium text-xs sm:text-base'>Join</span>
+              </button>
+            </div>
           </div>
         </div>
       }
