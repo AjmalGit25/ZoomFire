@@ -1,11 +1,9 @@
 import mongoose from "mongoose";
-import dotenv from "dotenv";
-dotenv.config();
-
-const DB_URI = process.env.MONGO_URI;
 
 // Connect Database
-const connectDatabase = async () => {
+export const connectDatabase = async () => {
+  const DB_URI = process.env.MONGO_URI;
+
   if (!DB_URI) {
     throw new Error("MONGO_URI is not defined in the environment");
   }
@@ -18,5 +16,3 @@ const connectDatabase = async () => {
     throw error;
   }
 };
-
-export default connectDatabase;

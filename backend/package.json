@@ -1,19 +1,20 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "zoom communication",
+  "description": "zevia communication",
   "keywords": [
-    "zoom"
+    "zevia"
   ],
   "license": "ISC",
   "author": "Md Ajmal Hussain",
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "dev": "tsx watch server.ts",
+    "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js"
   },
+
   "dependencies": {
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
